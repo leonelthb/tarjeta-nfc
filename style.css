@@ -89,7 +89,7 @@ button { font: inherit; }
     margin-top: 1.55rem;
 }
 
-.redes a, #boton-donaciones {
+.redes a, .portfolio summary, #boton-donaciones {
     display: flex;
     align-items: center;
     gap: .85rem;
@@ -107,7 +107,18 @@ button { font: inherit; }
     transition: background-color .2s, border-color .2s;
 }
 
-.redes a:hover, #boton-donaciones:hover { background: #cad0ff24; border-color: #bcc5ff75; }
+.redes a:hover, .portfolio summary:hover, #boton-donaciones:hover { background: #cad0ff24; border-color: #bcc5ff75; }
+
+.portfolio summary { list-style: none; }
+.portfolio summary::-webkit-details-marker { display: none; }
+.portfolio p {
+    margin: .45rem 0 0;
+    padding: .6rem .85rem;
+    border: 1px solid var(--line);
+    border-radius: .65rem;
+    background: #151827;
+    color: var(--accent);
+}
 
 .icono, .icono-copiar {
     width: 22px;
@@ -170,7 +181,7 @@ button { font: inherit; }
         margin-top: .9rem;
     }
 
-    .redes a, #boton-donaciones {
+    .redes a, .portfolio summary, #boton-donaciones {
         min-height: 46px;
         padding: .5rem;
         gap: .4rem;
@@ -180,6 +191,7 @@ button { font: inherit; }
     .redes .icono, .corazon { width: 18px; }
     .redes .icono { height: 18px; }
     .seccion-donaciones { display: contents; }
+    #boton-donaciones { grid-column: 1 / -1; }
     #contenido-donaciones { grid-column: 1 / -1; margin-top: .15rem; }
 }
 
