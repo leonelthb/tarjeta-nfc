@@ -1,5 +1,14 @@
 const contenidoPortfolio = document.getElementById("contenido-portfolio");
 
+const visorPortfolio = document.getElementById("visor-portfolio");
+const fotoVisor = document.getElementById("foto-visor-portfolio");
+let fotoActiva;
+
+visorPortfolio.addEventListener("close", () => {
+    fotoVisor.removeAttribute("src");
+    fotoActiva?.focus({ preventScroll: true });
+});
+
 function mostrarCategorias() {
     contenidoPortfolio.replaceChildren(...categoriasPortfolio.map((categoria) => {
         const boton = document.createElement("button");
@@ -41,6 +50,16 @@ function mostrarCategoria(categoria) {
         imagen.loading = "lazy";
         imagen.decoding = "async";
         enlace.append(imagen);
+        enlace.addEventListener("click", (evento) => {
+            if (evento.ctrlKey || evento.metaKey || evento.shiftKey || evento.altKey ||
+                typeof visorPortfolio.showModal !== "function") return;
+
+            fotoActiva = enlace;
+            fotoVisor.src = ruta;
+            fotoVisor.alt = categoria.nombre + ", foto " + (indice + 1);
+            visorPortfolio.showModal();
+            evento.preventDefault();
+        });
         return enlace;
     });
     contenidoPortfolio.replaceChildren(encabezado, ...fotos);

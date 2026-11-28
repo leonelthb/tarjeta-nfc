@@ -319,3 +319,33 @@ button { font: inherit; }
     color: var(--ink);
     cursor: pointer;
 }
+
+#visor-portfolio {
+    width: min(calc(100% - 1rem), 75rem);
+    max-height: calc(100dvh - 1rem);
+    padding: .75rem;
+    border: 1px solid var(--line);
+    border-radius: 1rem;
+    background: #10121b;
+    color: var(--ink);
+}
+
+#visor-portfolio::backdrop { background: #090a14e8; }
+#visor-portfolio form { display: flex; justify-content: flex-end; margin-bottom: .75rem; }
+#visor-portfolio button {
+    min-height: 44px;
+    padding: .5rem .85rem;
+    border: 1px solid var(--line);
+    border-radius: .65rem;
+    background: #24283c;
+    color: var(--ink);
+    cursor: pointer;
+}
+#visor-portfolio button:hover { border-color: var(--accent); }
+#foto-visor-portfolio {
+    display: block;
+    max-width: 100%;
+    max-height: calc(100dvh - 7rem);
+    margin-inline: auto;
+    object-fit: contain;
+}

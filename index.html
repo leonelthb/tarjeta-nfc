@@ -7,7 +7,7 @@
 
     <title>Leo Photos</title>
 
-    <link rel="stylesheet" href="style.css?v=categorias">
+    <link rel="stylesheet" href="style.css?v=visor">
 </head>
 
 <body>
@@ -235,7 +235,14 @@
 
     <script src="script.js"></script>
     <script src="img/portfolio-web/catalogo.js?v=fotografia-callejera"></script>
-    <script src="portfolio.js"></script>
+    <dialog id="visor-portfolio" aria-label="Foto ampliada">
+        <form method="dialog">
+            <button type="submit" autofocus>Volver a la galería</button>
+        </form>
+        <img id="foto-visor-portfolio" alt="">
+    </dialog>
+
+    <script src="portfolio.js?v=visor"></script>
 
 </body>
 
