@@ -2,7 +2,6 @@
     color-scheme: dark;
     --margen: clamp(2rem, 6vw, 7rem);
     --ancho-panel: min(41vw, 440px);
-    --alto-foto-movil: clamp(16rem, 48svh, 30rem);
     --ink: #f4f3ff;
     --muted: #c7cade;
     --accent: #c8b9ff;
@@ -20,7 +19,7 @@ button { font: inherit; }
     min-height: 100svh;
     display: grid;
     align-items: center;
-    justify-items: end;
+    justify-items: center;
     padding: var(--margen);
 }
 
@@ -44,7 +43,7 @@ button { font: inherit; }
 .foto-difuminada { filter: blur(26px) brightness(.72); transform: scale(1.08); }
 .foto-fondo {
     z-index: 1;
-    inset: 0 calc(var(--ancho-panel) + var(--margen) + 1rem) 0 0;
+    inset: 0;
     background-size: contain;
     background-position: center;
     background-repeat: no-repeat;
@@ -54,7 +53,8 @@ button { font: inherit; }
 .capa-oscura {
     position: absolute;
     inset: 0;
-    background: linear-gradient(90deg, #10121b3d 24%, #10121bb0 68%, #10121bf5);
+    z-index: 2;
+    background: linear-gradient(180deg, #10121b26, #10121b59 58%, #10121b90);
 }
 
 .panel {
@@ -62,11 +62,7 @@ button { font: inherit; }
     padding: clamp(1.5rem, 4vw, 2.75rem);
     border: 1px solid var(--line);
     border-radius: 2rem;
-    background: #161924;
-    background-image: linear-gradient(180deg, #10121bc2, #10121bb3 38%, #10121bf2),
-        url("img/retrato-leo.jpg");
-    background-position: center 33%;
-    background-size: cover;
+    background: linear-gradient(145deg, #24283cde, #161924f0);
     box-shadow: 0 24px 80px #090a147d;
 }
 
@@ -148,24 +144,9 @@ button { font: inherit; }
 
 @media (max-width: 700px) {
     .tarjeta {
-        --alto-foto-movil: clamp(11rem, 34svh, 18rem);
         --ancho-movil: min(calc(100% - 1.5rem), 440px);
-        align-items: start;
-        justify-items: center;
-        padding: calc(var(--alto-foto-movil) + 1.5rem) 0 max(1rem, env(safe-area-inset-bottom));
-    }
-
-    .foto-fondo {
-        inset: .75rem auto auto 50%;
-        width: var(--ancho-movil);
-        height: var(--alto-foto-movil);
-        transform: translateX(-50%);
-        border-radius: 1.25rem;
-        background-color: #10121b42;
-    }
-
-    .capa-oscura {
-        background: linear-gradient(180deg, #10121b65, #10121bde 62%, #10121bf7);
+        align-items: end;
+        padding: 1rem 0 max(1rem, env(safe-area-inset-bottom));
     }
 
     .panel {
