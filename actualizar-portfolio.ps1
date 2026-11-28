@@ -43,7 +43,12 @@ try {
             }
             'img/portfolio-web/' + [uri]::EscapeDataString($carpeta.Name) + '/' + [uri]::EscapeDataString($nombre)
         })
-        @{ nombre = $carpeta.Name.Substring(0,1).ToUpperInvariant() + $carpeta.Name.Substring(1); fotos = $rutas }
+        $titulo = if ($carpeta.Name -eq 'Fotos Calle') {
+            'Fotografía callejera'
+        } else {
+            $carpeta.Name.Substring(0,1).ToUpperInvariant() + $carpeta.Name.Substring(1)
+        }
+        @{ nombre = $titulo; fotos = $rutas }
     })
     $json = ConvertTo-Json -InputObject $categorias -Depth 4 -Compress
     [IO.File]::WriteAllText((Join-Path $destino 'catalogo.js'), "const categoriasPortfolio = $json;")
