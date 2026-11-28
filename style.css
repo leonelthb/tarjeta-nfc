@@ -44,8 +44,8 @@ button { font: inherit; }
 .foto-fondo {
     z-index: 1;
     inset: 0;
-    background-size: cover;
-    background-position: center 34%;
+    background-size: contain;
+    background-position: center;
     background-repeat: no-repeat;
 }
 .foto-difuminada.activa, .foto-fondo.activa { opacity: 1; }
