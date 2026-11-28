@@ -44,8 +44,8 @@ button { font: inherit; }
 .foto-fondo {
     z-index: 1;
     inset: 0;
-    background-size: contain;
-    background-position: center;
+    background-size: cover;
+    background-position: center 34%;
     background-repeat: no-repeat;
 }
 .foto-difuminada.activa, .foto-fondo.activa { opacity: 1; }
@@ -110,6 +110,17 @@ button { font: inherit; }
 .redes a:hover, .portfolio summary:hover, #boton-donaciones:hover { background: #cad0ff24; border-color: #bcc5ff75; }
 
 .portfolio summary { list-style: none; }
+.portfolio summary::marker { content: ""; }
+.portfolio summary::after {
+    content: "";
+    width: .45rem;
+    height: .45rem;
+    margin-left: auto;
+    border-right: 2px solid var(--accent);
+    border-bottom: 2px solid var(--accent);
+    transform: rotate(45deg);
+}
+.portfolio[open] summary::after { transform: rotate(225deg); }
 .portfolio summary::-webkit-details-marker { display: none; }
 .portfolio p {
     margin: .45rem 0 0;
